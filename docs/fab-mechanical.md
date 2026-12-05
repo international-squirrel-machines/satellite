@@ -16,7 +16,7 @@
 | Path | Role |
 |------|------|
 | `../fab/ism-satellite-bus-gerbers.zip` | Gerber + drill study package |
-| `../fab/ism-satellite-bus-cpl.csv` | Centroid |
+| `../fab/ism-satellite-bus-cpl.csv` | Satellite-unique centroid (`scripts/generate_satellite_bus_cpl.py`) |
 | `../fab/BOM.csv` | Educational BOM stub |
 | `../mechanical/bus_study.stl` | Ghost 3U rails / trays STL |
 

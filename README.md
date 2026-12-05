@@ -4,7 +4,7 @@
 **Status:** design note → KiCad → structural → Gerbers/STL → BOM/assembly in-tree; polish / inquire still open.
 
 ## Prior slices
-Bus design-note (B5). KiCad OBC/power/radio bus board. Structural 3U rails/trays. Gerbers + STL. This PR adds educational master BOM + assembly sequence.
+Bus design-note (B5). KiCad OBC/power/radio bus board. Structural 3U rails/trays. Gerbers + STL. Educational master BOM + assembly sequence. This slice pins shared KiCad libs and a satellite-unique bus CPL.
 
 ## Scope / weapons boundary (hard)
 
@@ -13,6 +13,11 @@ Bus design-note (B5). KiCad OBC/power/radio bus board. Structural 3U rails/trays
 - **No** export-controlled (ITAR/EAR) bus or payload designs
 - Openly published cubesat / smallsat teaching sources preferred
 - Fab/STL/BOM outputs are **educational 3U study packages** only
+
+## Shared pins
+
+- [`ism-kicad-library`](https://github.com/international-squirrel-machines/ism-kicad-library) `@75ca793` — symlink checkout root as `common/`
+- Bus CPL: `python3 scripts/generate_satellite_bus_cpl.py` (from `kicad/ism-satellite-bus.kicad_pcb`)
 
 ## Deliverables
 

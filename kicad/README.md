@@ -10,15 +10,24 @@ Civilian / educational **bus** study board for ISM-SAT-1. Open with **KiCad 8**.
 - **No** ITAR/EAR bus or payload designs
 - ADCS channel is coarse magnetorquer-class — **not** weapons pointing
 
-## Project-local libraries
+## Libraries
+
+Pin [`ism-kicad-library`](https://github.com/international-squirrel-machines/ism-kicad-library)
+at `75ca793` (or newer) and symlink the checkout root as `common/` at the repo root.
 
 | File | Role |
 |------|------|
-| `sym-lib-table` | `ISM.kicad_sym` |
-| `fp-lib-table` | `ISM.pretty/` |
-| `ISM.kicad_sym` / `ISM.pretty/` | Study MCU, IMU, RADIO, CONN |
+| `sym-lib-table` | `${KIPRJMOD}/../common/kicad/ISM.kicad_sym` + stock KiCad 8 symbol libs |
+| `fp-lib-table` | `${KIPRJMOD}/../common/kicad/ISM.pretty` + stock KiCad 8 footprint libs |
+
+Study schematic symbols remain embedded in `ism-satellite-bus.kicad_sch`. Footprint
+geometry for the bus stubs is embedded in the PCB; lib ids prefer stock packages
+where they exist (`Package_DFN_QFN`, `Connector_PinHeader_2.54mm`, `MountingHole`).
 
 ## Schematic / PCB (`ism-satellite-bus`)
+
+Satellite-unique 3U placement: OBC mid-port, IMU toward +Z, radio on the antenna
+edge, harness headers starboard.
 
 | Net / header | Role |
 |--------------|------|
@@ -30,4 +39,8 @@ Civilian / educational **bus** study board for ISM-SAT-1. Open with **KiCad 8**.
 | J4 `GPIO_PL_EN` | Payload bus-power enable stub |
 | 3V3 / 5V / GND | Rails with PWR_FLAG |
 
-Study MCU footprint pitch is packaging-level (not production RP2040 0.4 mm).
+Regenerate the centroid after moving parts:
+
+```bash
+python3 scripts/generate_satellite_bus_cpl.py
+```
