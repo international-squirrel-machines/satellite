@@ -1,0 +1,60 @@
+name: Satellite CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  library-and-cpl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: international-squirrel-machines/ism-kicad-library
+          ref: 75ca79338607d014f96ca0aa0fdbeac130050ae1
+          path: .deps/library
+          persist-credentials: false
+
+      - name: Pin ism-kicad-library as common/
+        run: |
+          set -euo pipefail
+          ln -sfn .deps/library common
+          test -f common/kicad/ISM.kicad_sym
+          test -d common/kicad/ISM.pretty
+          test ! -e kicad/ISM.kicad_sym
+          test ! -e kicad/ISM.pretty
+          grep -F '${KIPRJMOD}/../common/kicad/ISM.kicad_sym' kicad/sym-lib-table
+          grep -F '${KIPRJMOD}/../common/kicad/ISM.pretty' kicad/fp-lib-table
+
+      - name: Guard against SW checkout pins
+        run: |
+          set -euo pipefail
+          # Split the org/repo needle so this workflow file does not self-match.
+          needle='squirelworks/'
+          needle+='international-squirrel-machines'
+          matches="$(grep -R -n -F "$needle" .github || true)"
+          if [ -n "$matches" ]; then
+            echo "$matches" >&2
+            echo "SW checkout/pin references remain under .github/" >&2
+            exit 1
+          fi
+          if [ -f .github/workflows/parity.yml ] || [ -f .github/workflows/study-parity.yml ]; then
+            echo "parity workflow must not remain" >&2
+            exit 1
+          fi
+          if grep -nE 'study-parity|parity\.yml|satellite-study-parity' README.md; then
+            echo "README still badges/points at removed parity workflow" >&2
+            exit 1
+          fi
+
+      - name: Verify satellite CPL matches PCB
+        run: python3 scripts/generate_satellite_bus_cpl.py --check
