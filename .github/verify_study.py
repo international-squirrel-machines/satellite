@@ -11,7 +11,7 @@ import sys
 from zipfile import ZIP_DEFLATED, ZipFile
 
 
-SOURCE_REVISION = "98f5c515602d6a5f3428cb543b7c2596f46ca887"
+SOURCE_REVISION = "1e7f6c93bb9fa88a6060b67d5cb8532861da5914"
 BOARD = "ism-satellite-bus"
 MODEL = "bus_study"
 EXAMPLE = "power_budget_examples.py"
